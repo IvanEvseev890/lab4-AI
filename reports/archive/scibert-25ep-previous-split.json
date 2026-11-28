@@ -1,0 +1,279 @@
+{
+  "per_class": {
+    "ИМЯ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ДАТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ТЕЛЕФОН": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ПОЧТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ИДЕНТИФИКАТОР": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "МЕСТО": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ОРГАНИЗАЦИЯ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ВОЗРАСТ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "micro": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "type_confusion": [],
+  "boundary_errors": 0,
+  "errors": [],
+  "token_accuracy": 1.0,
+  "bootstrap_micro_f1": {
+    "method": "group bootstrap with replacement",
+    "seed": 2026,
+    "repeats": 400,
+    "confidence": 0.95,
+    "lower": 1.0,
+    "upper": 1.0
+  },
+  "system": "SciBERT full fine-tune",
+  "split": "test",
+  "record_count": 24,
+  "best_epoch": 2,
+  "best_validation_micro_f1": 1.0,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1390750748770577,
+      "validation_micro_f1": 0.72,
+      "validation_token_accuracy": 0.9364161849710982
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.16953280488295214,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 0.9971098265895953
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.02940018381091899,
+      "validation_micro_f1": 0.9629629629629629,
+      "validation_token_accuracy": 0.9971098265895953
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.012158731763650264,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0026650631376209538,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0030243498664016704,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0014160806146849478,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0010028022931822176,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0008357313262032611,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0006949229136807844,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0005939088296145201,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.000520818645392345,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.00047757302361008314,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0004402499229659692,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.00039353215522299124,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0003608448579533225,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.00033261370013601014,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.00029864691116797203,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0002878035899941876,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.00025967777946789283,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.0002502670156120855,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.0037244859416075216,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.005420009126412749,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.0006093184388841369,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.0006411718079886798,
+      "validation_micro_f1": 0.9268292682926829,
+      "validation_token_accuracy": 0.9942196531791907
+    }
+  ],
+  "config": {
+    "model_name": "allenai/scibert_scivocab_uncased",
+    "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+    "tokenizer": "AutoTokenizer (fast; model vocabulary)",
+    "train_mode": "full",
+    "subtoken_strategy": "first_subtoken_only",
+    "seed": 2026,
+    "max_length": 96,
+    "batch_size": 4,
+    "epochs": 25,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1,
+    "threads": 4,
+    "selection_metric": "validation strict entity micro-F1"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "os": "Windows-10-10.0.19045-SP0",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.46.3",
+    "numpy": "2.1.3",
+    "device": "cpu",
+    "gpu": null,
+    "trainable_parameters": 109340945,
+    "elapsed_seconds": 654.7919208999956
+  },
+  "data_sha256": "89be81d19a209616aea72e8d278d57e794b22122d786456b776e81081ec2b3ef",
+  "checkpoint_sha256": "933a10606a549e2de965533e17a64ba41413bc04ec36cd620ead63a432c112e7"
+}

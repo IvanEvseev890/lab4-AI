@@ -1,0 +1,397 @@
+{
+  "per_class": {
+    "ИМЯ": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ДАТА": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ТЕЛЕФОН": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ПОЧТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ИДЕНТИФИКАТОР": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "МЕСТО": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ОРГАНИЗАЦИЯ": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ВОЗРАСТ": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "micro": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 30,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4
+  },
+  "macro": {
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25
+  },
+  "type_confusion": [],
+  "boundary_errors": 0,
+  "errors": [
+    {
+      "record_id": "SYN-007-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 34,
+        "type": "ИМЯ",
+        "text": "Мироновой Ольги"
+      }
+    },
+    {
+      "record_id": "SYN-007-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 48,
+        "end": 58,
+        "type": "ДАТА",
+        "text": "08.08.2026"
+      }
+    },
+    {
+      "record_id": "SYN-007-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 21,
+        "end": 30,
+        "type": "МЕСТО",
+        "text": "г. Казань"
+      }
+    },
+    {
+      "record_id": "SYN-007-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 54,
+        "end": 63,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "ТЕСТ-0007"
+      }
+    },
+    {
+      "record_id": "SYN-007-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 3,
+        "end": 29,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №4»"
+      }
+    },
+    {
+      "record_id": "SYN-007-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 58,
+        "end": 64,
+        "type": "ВОЗРАСТ",
+        "text": "74 лет"
+      }
+    },
+    {
+      "record_id": "SYN-010-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 34,
+        "type": "ИМЯ",
+        "text": "Волкова Наталья"
+      }
+    },
+    {
+      "record_id": "SYN-010-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 48,
+        "end": 58,
+        "type": "ДАТА",
+        "text": "11.11.2026"
+      }
+    },
+    {
+      "record_id": "SYN-010-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 21,
+        "end": 33,
+        "type": "МЕСТО",
+        "text": "пос. Учебный"
+      }
+    },
+    {
+      "record_id": "SYN-010-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 57,
+        "end": 66,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "ТЕСТ-0010"
+      }
+    },
+    {
+      "record_id": "SYN-010-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 3,
+        "end": 29,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №3»"
+      }
+    },
+    {
+      "record_id": "SYN-010-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 58,
+        "end": 64,
+        "type": "ВОЗРАСТ",
+        "text": "77 лет"
+      }
+    },
+    {
+      "record_id": "SYN-016-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 32,
+        "type": "ИМЯ",
+        "text": "Егорова Алёна"
+      }
+    },
+    {
+      "record_id": "SYN-016-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 46,
+        "end": 56,
+        "type": "ДАТА",
+        "text": "17.05.2026"
+      }
+    },
+    {
+      "record_id": "SYN-016-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 21,
+        "end": 36,
+        "type": "МЕСТО",
+        "text": "г. Петрозаводск"
+      }
+    },
+    {
+      "record_id": "SYN-016-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 60,
+        "end": 69,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "ТЕСТ-0016"
+      }
+    },
+    {
+      "record_id": "SYN-016-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 3,
+        "end": 29,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №1»"
+      }
+    },
+    {
+      "record_id": "SYN-016-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 58,
+        "end": 64,
+        "type": "ВОЗРАСТ",
+        "text": "83 лет"
+      }
+    },
+    {
+      "record_id": "SYN-020-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 35,
+        "type": "ИМЯ",
+        "text": "Михайлов Арсений"
+      }
+    },
+    {
+      "record_id": "SYN-020-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 49,
+        "end": 59,
+        "type": "ДАТА",
+        "text": "21.09.2026"
+      }
+    },
+    {
+      "record_id": "SYN-020-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 21,
+        "end": 36,
+        "type": "МЕСТО",
+        "text": "г. Петрозаводск"
+      }
+    },
+    {
+      "record_id": "SYN-020-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 60,
+        "end": 69,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "ТЕСТ-0020"
+      }
+    },
+    {
+      "record_id": "SYN-020-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 3,
+        "end": 29,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №1»"
+      }
+    },
+    {
+      "record_id": "SYN-020-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 58,
+        "end": 64,
+        "type": "ВОЗРАСТ",
+        "text": "87 лет"
+      }
+    },
+    {
+      "record_id": "SYN-029-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 34,
+        "type": "ИМЯ",
+        "text": "Титовой Надежды"
+      }
+    },
+    {
+      "record_id": "SYN-029-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 48,
+        "end": 58,
+        "type": "ДАТА",
+        "text": "02.06.2026"
+      }
+    },
+    {
+      "record_id": "SYN-029-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 21,
+        "end": 29,
+        "type": "МЕСТО",
+        "text": "г. Тверь"
+      }
+    },
+    {
+      "record_id": "SYN-029-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 53,
+        "end": 62,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "ТЕСТ-0029"
+      }
+    },
+    {
+      "record_id": "SYN-029-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 3,
+        "end": 29,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №2»"
+      }
+    },
+    {
+      "record_id": "SYN-029-org_age_test",
+      "reason": "missed",
+      "gold": {
+        "start": 58,
+        "end": 64,
+        "type": "ВОЗРАСТ",
+        "text": "71 лет"
+      }
+    }
+  ],
+  "system": "regex",
+  "split": "test",
+  "record_count": 24,
+  "data_sha256": "cd888f571b4fccd3e8aa6830077d391fafdcbd1b12d32791cffe256d18867ae0",
+  "bootstrap_micro_f1": {
+    "method": "group bootstrap with replacement",
+    "seed": 2026,
+    "repeats": 400,
+    "confidence": 0.95,
+    "lower": 0.4,
+    "upper": 0.4
+  }
+}

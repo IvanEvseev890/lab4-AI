@@ -1,0 +1,408 @@
+{
+  "per_class": {
+    "ИМЯ": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ДАТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ТЕЛЕФОН": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ПОЧТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ИДЕНТИФИКАТОР": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091
+    },
+    "МЕСТО": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ОРГАНИЗАЦИЯ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ВОЗРАСТ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "micro": {
+    "tp": 30,
+    "fp": 4,
+    "fn": 10,
+    "precision": 0.8823529411764706,
+    "recall": 0.75,
+    "f1": 0.8108108108108107
+  },
+  "macro": {
+    "precision": 0.7291666666666666,
+    "recall": 0.75,
+    "f1": 0.7386363636363636
+  },
+  "type_confusion": [],
+  "boundary_errors": 3,
+  "errors": [
+    {
+      "record_id": "SYN-007-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 34,
+        "type": "ИМЯ",
+        "text": "Мироновой Ольги"
+      }
+    },
+    {
+      "record_id": "SYN-007-id_place_test",
+      "reason": "boundary",
+      "gold": {
+        "start": 21,
+        "end": 30,
+        "type": "МЕСТО",
+        "text": "г. Казань"
+      },
+      "predicted": {
+        "start": 22,
+        "end": 30,
+        "type": "МЕСТО",
+        "text": ". Казань"
+      }
+    },
+    {
+      "record_id": "SYN-010-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 34,
+        "type": "ИМЯ",
+        "text": "Волкова Наталья"
+      }
+    },
+    {
+      "record_id": "SYN-010-id_place_test",
+      "reason": "boundary",
+      "gold": {
+        "start": 21,
+        "end": 33,
+        "type": "МЕСТО",
+        "text": "пос. Учебный"
+      },
+      "predicted": {
+        "start": 24,
+        "end": 25,
+        "type": "МЕСТО",
+        "text": "."
+      }
+    },
+    {
+      "record_id": "SYN-016-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 32,
+        "type": "ИМЯ",
+        "text": "Егорова Алёна"
+      }
+    },
+    {
+      "record_id": "SYN-016-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 21,
+        "end": 36,
+        "type": "МЕСТО",
+        "text": "г. Петрозаводск"
+      }
+    },
+    {
+      "record_id": "SYN-020-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 35,
+        "type": "ИМЯ",
+        "text": "Михайлов Арсений"
+      }
+    },
+    {
+      "record_id": "SYN-020-id_place_test",
+      "reason": "missed",
+      "gold": {
+        "start": 21,
+        "end": 36,
+        "type": "МЕСТО",
+        "text": "г. Петрозаводск"
+      }
+    },
+    {
+      "record_id": "SYN-029-name_date_test",
+      "reason": "missed",
+      "gold": {
+        "start": 19,
+        "end": 34,
+        "type": "ИМЯ",
+        "text": "Титовой Надежды"
+      }
+    },
+    {
+      "record_id": "SYN-029-id_place_test",
+      "reason": "boundary",
+      "gold": {
+        "start": 21,
+        "end": 29,
+        "type": "МЕСТО",
+        "text": "г. Тверь"
+      },
+      "predicted": {
+        "start": 22,
+        "end": 29,
+        "type": "МЕСТО",
+        "text": ". Тверь"
+      }
+    },
+    {
+      "record_id": "NEG-005-negative_test_1",
+      "reason": "extra",
+      "predicted": {
+        "start": 9,
+        "end": 10,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "-"
+      }
+    }
+  ],
+  "token_accuracy": 0.9416445623342176,
+  "bootstrap_micro_f1": {
+    "method": "group bootstrap with replacement",
+    "seed": 2026,
+    "repeats": 400,
+    "confidence": 0.95,
+    "lower": 0.75,
+    "upper": 0.8372093023255814
+  },
+  "system": "SciBERT full fine-tune",
+  "split": "test",
+  "record_count": 24,
+  "best_epoch": 1,
+  "best_validation_micro_f1": 0.8354430379746836,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1312081909605436,
+      "validation_micro_f1": 0.8354430379746836,
+      "validation_token_accuracy": 0.94579945799458
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1408181254352842,
+      "validation_micro_f1": 0.7777777777777777,
+      "validation_token_accuracy": 0.943089430894309
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.02928838170399623,
+      "validation_micro_f1": 0.8333333333333334,
+      "validation_token_accuracy": 0.962059620596206
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.009745579321003919,
+      "validation_micro_f1": 0.7142857142857142,
+      "validation_token_accuracy": 0.926829268292683
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.002406970184113431,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.001495511826111137,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0011526706449720742,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0009277984281652607,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0008269500924922925,
+      "validation_micro_f1": 0.7216494845360825,
+      "validation_token_accuracy": 0.9295392953929539
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0006972361749961108,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0006018602653057314,
+      "validation_micro_f1": 0.7368421052631579,
+      "validation_token_accuracy": 0.9349593495934959
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.000516237871384614,
+      "validation_micro_f1": 0.7368421052631579,
+      "validation_token_accuracy": 0.9349593495934959
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0004929524386950236,
+      "validation_micro_f1": 0.7157894736842104,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.00046468137069106367,
+      "validation_micro_f1": 0.723404255319149,
+      "validation_token_accuracy": 0.9349593495934959
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.00039934042745569186,
+      "validation_micro_f1": 0.7157894736842104,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0005094544446494963,
+      "validation_micro_f1": 0.7368421052631579,
+      "validation_token_accuracy": 0.9349593495934959
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.024215591315753824,
+      "validation_micro_f1": 0.7228915662650603,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.007850117376489964,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9295392953929539
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.015131066298636142,
+      "validation_micro_f1": 0.7311827956989247,
+      "validation_token_accuracy": 0.9295392953929539
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0009331647826391938,
+      "validation_micro_f1": 0.7446808510638299,
+      "validation_token_accuracy": 0.9376693766937669
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.0013728642339369149,
+      "validation_micro_f1": 0.7446808510638299,
+      "validation_token_accuracy": 0.9376693766937669
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.002268309906347505,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.00033967136914725415,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.0002808559528213144,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.00023756538342110747,
+      "validation_micro_f1": 0.7291666666666666,
+      "validation_token_accuracy": 0.9322493224932249
+    }
+  ],
+  "config": {
+    "model_name": "allenai/scibert_scivocab_uncased",
+    "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+    "tokenizer": "AutoTokenizer (fast; model vocabulary)",
+    "train_mode": "full",
+    "subtoken_strategy": "first_subtoken_only",
+    "seed": 2026,
+    "max_length": 96,
+    "batch_size": 4,
+    "epochs": 25,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1,
+    "threads": 4,
+    "selection_metric": "validation strict entity micro-F1"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "os": "Windows-10-10.0.19045-SP0",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.46.3",
+    "numpy": "2.1.3",
+    "device": "cpu",
+    "gpu": null,
+    "trainable_parameters": 109340945,
+    "elapsed_seconds": 631.7955027000135
+  },
+  "data_sha256": "cd888f571b4fccd3e8aa6830077d391fafdcbd1b12d32791cffe256d18867ae0",
+  "checkpoint_sha256": "925444b5730336a7479e21dfc8da3ce724539ea55b915ddf8a42029aa72a8414"
+}
