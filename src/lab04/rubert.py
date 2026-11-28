@@ -1,4 +1,4 @@
-﻿"""Full RuBERT fine-tuning on synthetic word-level BIO labels."""
+"""Full RuBERT fine-tuning on synthetic word-level BIO labels."""
 
 import argparse
 import hashlib
@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--config", default="configs/rubert.json")
     parser.add_argument("--data", default="data/synthetic_records.jsonl")
     parser.add_argument("--output", default="reports/rubert-test.json")
-    parser.add_argument("--checkpoint", default="runs/rubert/full.pt")
+    parser.add_argument("--checkpoint", default="runs/rubert/full-25ep.pt")
     args = parser.parse_args()
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     data_path = Path(args.data)
@@ -26,6 +26,8 @@ def main():
     checkpoint = Path(args.checkpoint)
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     torch.save(state, checkpoint)
+    with checkpoint.open("rb") as stream:
+        result["checkpoint_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(

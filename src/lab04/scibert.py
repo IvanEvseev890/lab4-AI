@@ -1,4 +1,4 @@
-"""Frozen SciBERT encoder and trained BIO token-classification head.
+"""Train SciBERT or RuBERT for BIO token classification.
 
 Only the pinned public model weights are downloaded. All examples remain local.
 """
@@ -189,7 +189,7 @@ def train(config, records):
         test_records, predictions, repeats=400, seed=seed
     )
     test_result.update({
-        "system": "SciBERT classifier-only" if train_mode == "classifier_only" else "RuBERT full fine-tune",
+        "system": ("SciBERT classifier-only" if train_mode == "classifier_only" else "SciBERT full fine-tune" if "scibert" in config["model_name"].lower() else "RuBERT full fine-tune"),
         "split": "test",
         "record_count": len(test_records),
         "best_epoch": best_epoch,
@@ -216,7 +216,7 @@ def main():
     parser.add_argument("--config", default="configs/scibert.json")
     parser.add_argument("--data", default="data/synthetic_records.jsonl")
     parser.add_argument("--output", default="reports/scibert-test.json")
-    parser.add_argument("--checkpoint", default="runs/scibert/classifier.pt")
+    parser.add_argument("--checkpoint", default="runs/scibert/full-25ep.pt")
     args = parser.parse_args()
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     data_path = Path(args.data)
@@ -226,6 +226,8 @@ def main():
     checkpoint = Path(args.checkpoint)
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     torch.save(state, checkpoint)
+    with checkpoint.open("rb") as stream:
+        result["checkpoint_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(

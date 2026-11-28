@@ -1,12 +1,12 @@
 {
   "per_class": {
     "ИМЯ": {
-      "tp": 0,
+      "tp": 5,
       "fp": 0,
-      "fn": 5,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     },
     "ДАТА": {
       "tp": 5,
@@ -25,540 +25,241 @@
       "f1": 1.0
     },
     "ПОЧТА": {
-      "tp": 2,
-      "fp": 8,
-      "fn": 3,
-      "precision": 0.2,
-      "recall": 0.4,
-      "f1": 0.26666666666666666
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     },
     "ИДЕНТИФИКАТОР": {
-      "tp": 0,
-      "fp": 5,
-      "fn": 5,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     },
     "МЕСТО": {
-      "tp": 0,
+      "tp": 5,
       "fp": 0,
-      "fn": 5,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     },
     "ОРГАНИЗАЦИЯ": {
-      "tp": 0,
-      "fp": 6,
-      "fn": 5,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     },
     "ВОЗРАСТ": {
-      "tp": 0,
-      "fp": 2,
-      "fn": 5,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     }
   },
   "micro": {
-    "tp": 12,
-    "fp": 21,
-    "fn": 28,
-    "precision": 0.36363636363636365,
-    "recall": 0.3,
-    "f1": 0.32876712328767127
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
   },
   "macro": {
-    "precision": 0.275,
-    "recall": 0.3,
-    "f1": 0.2833333333333333
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
   },
   "type_confusion": [],
-  "boundary_errors": 15,
-  "errors": [
-    {
-      "record_id": "SYN-007-name_date_b",
-      "reason": "missed",
-      "gold": {
-        "start": 34,
-        "end": 49,
-        "type": "ИМЯ",
-        "text": "Мироновой Ольги"
-      }
-    },
-    {
-      "record_id": "SYN-007-contact_b",
-      "reason": "extra",
-      "predicted": {
-        "start": 60,
-        "end": 61,
-        "type": "ПОЧТА",
-        "text": "."
-      }
-    },
-    {
-      "record_id": "SYN-007-id_place_b",
-      "reason": "boundary",
-      "gold": {
-        "start": 32,
-        "end": 41,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "ТЕСТ-0007"
-      },
-      "predicted": {
-        "start": 36,
-        "end": 41,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "-0007"
-      }
-    },
-    {
-      "record_id": "SYN-007-id_place_b",
-      "reason": "missed",
-      "gold": {
-        "start": 15,
-        "end": 24,
-        "type": "МЕСТО",
-        "text": "г. Казань"
-      }
-    },
-    {
-      "record_id": "SYN-007-org_age_b",
-      "reason": "boundary",
-      "gold": {
-        "start": 32,
-        "end": 58,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "ГБУЗ «Учебная больница №4»"
-      },
-      "predicted": {
-        "start": 37,
-        "end": 58,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "«Учебная больница №4»"
-      }
-    },
-    {
-      "record_id": "SYN-007-org_age_b",
-      "reason": "boundary",
-      "gold": {
-        "start": 9,
-        "end": 15,
-        "type": "ВОЗРАСТ",
-        "text": "74 лет"
-      },
-      "predicted": {
-        "start": 9,
-        "end": 11,
-        "type": "ВОЗРАСТ",
-        "text": "74"
-      }
-    },
-    {
-      "record_id": "SYN-010-name_date_a",
-      "reason": "missed",
-      "gold": {
-        "start": 8,
-        "end": 23,
-        "type": "ИМЯ",
-        "text": "Волкова Наталья"
-      }
-    },
-    {
-      "record_id": "SYN-010-contact_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 51,
-        "end": 73,
-        "type": "ПОЧТА",
-        "text": "student010@example.org"
-      },
-      "predicted": {
-        "start": 51,
-        "end": 69,
-        "type": "ПОЧТА",
-        "text": "student010@example"
-      }
-    },
-    {
-      "record_id": "SYN-010-contact_a",
-      "reason": "extra",
-      "predicted": {
-        "start": 70,
-        "end": 73,
-        "type": "ПОЧТА",
-        "text": "org"
-      }
-    },
-    {
-      "record_id": "SYN-010-id_place_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 6,
-        "end": 15,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "ТЕСТ-0010"
-      },
-      "predicted": {
-        "start": 10,
-        "end": 15,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "-0010"
-      }
-    },
-    {
-      "record_id": "SYN-010-id_place_a",
-      "reason": "missed",
-      "gold": {
-        "start": 34,
-        "end": 46,
-        "type": "МЕСТО",
-        "text": "пос. Учебный"
-      }
-    },
-    {
-      "record_id": "SYN-010-org_age_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 12,
-        "end": 38,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "ГБУЗ «Учебная больница №3»"
-      },
-      "predicted": {
-        "start": 17,
-        "end": 38,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "«Учебная больница №3»"
-      }
-    },
-    {
-      "record_id": "SYN-010-org_age_a",
-      "reason": "missed",
-      "gold": {
-        "start": 57,
-        "end": 63,
-        "type": "ВОЗРАСТ",
-        "text": "77 лет"
-      }
-    },
-    {
-      "record_id": "SYN-016-name_date_a",
-      "reason": "missed",
-      "gold": {
-        "start": 8,
-        "end": 21,
-        "type": "ИМЯ",
-        "text": "Егорова Алёна"
-      }
-    },
-    {
-      "record_id": "SYN-016-contact_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 51,
-        "end": 73,
-        "type": "ПОЧТА",
-        "text": "student016@example.org"
-      },
-      "predicted": {
-        "start": 51,
-        "end": 69,
-        "type": "ПОЧТА",
-        "text": "student016@example"
-      }
-    },
-    {
-      "record_id": "SYN-016-contact_a",
-      "reason": "extra",
-      "predicted": {
-        "start": 70,
-        "end": 73,
-        "type": "ПОЧТА",
-        "text": "org"
-      }
-    },
-    {
-      "record_id": "SYN-016-id_place_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 6,
-        "end": 15,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "ТЕСТ-0016"
-      },
-      "predicted": {
-        "start": 11,
-        "end": 15,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "0016"
-      }
-    },
-    {
-      "record_id": "SYN-016-id_place_a",
-      "reason": "missed",
-      "gold": {
-        "start": 34,
-        "end": 49,
-        "type": "МЕСТО",
-        "text": "г. Петрозаводск"
-      }
-    },
-    {
-      "record_id": "SYN-016-org_age_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 12,
-        "end": 38,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "ГБУЗ «Учебная больница №1»"
-      },
-      "predicted": {
-        "start": 17,
-        "end": 38,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "«Учебная больница №1»"
-      }
-    },
-    {
-      "record_id": "SYN-016-org_age_a",
-      "reason": "missed",
-      "gold": {
-        "start": 57,
-        "end": 63,
-        "type": "ВОЗРАСТ",
-        "text": "83 лет"
-      }
-    },
-    {
-      "record_id": "SYN-020-name_date_a",
-      "reason": "missed",
-      "gold": {
-        "start": 8,
-        "end": 24,
-        "type": "ИМЯ",
-        "text": "Михайлов Арсений"
-      }
-    },
-    {
-      "record_id": "SYN-020-contact_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 51,
-        "end": 73,
-        "type": "ПОЧТА",
-        "text": "student020@example.org"
-      },
-      "predicted": {
-        "start": 51,
-        "end": 69,
-        "type": "ПОЧТА",
-        "text": "student020@example"
-      }
-    },
-    {
-      "record_id": "SYN-020-contact_a",
-      "reason": "extra",
-      "predicted": {
-        "start": 70,
-        "end": 73,
-        "type": "ПОЧТА",
-        "text": "org"
-      }
-    },
-    {
-      "record_id": "SYN-020-id_place_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 6,
-        "end": 15,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "ТЕСТ-0020"
-      },
-      "predicted": {
-        "start": 11,
-        "end": 15,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "0020"
-      }
-    },
-    {
-      "record_id": "SYN-020-id_place_a",
-      "reason": "missed",
-      "gold": {
-        "start": 34,
-        "end": 49,
-        "type": "МЕСТО",
-        "text": "г. Петрозаводск"
-      }
-    },
-    {
-      "record_id": "SYN-020-org_age_a",
-      "reason": "boundary",
-      "gold": {
-        "start": 12,
-        "end": 38,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "ГБУЗ «Учебная больница №1»"
-      },
-      "predicted": {
-        "start": 17,
-        "end": 38,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "«Учебная больница №1»"
-      }
-    },
-    {
-      "record_id": "SYN-020-org_age_a",
-      "reason": "missed",
-      "gold": {
-        "start": 57,
-        "end": 63,
-        "type": "ВОЗРАСТ",
-        "text": "87 лет"
-      }
-    },
-    {
-      "record_id": "SYN-029-name_date_b",
-      "reason": "missed",
-      "gold": {
-        "start": 34,
-        "end": 49,
-        "type": "ИМЯ",
-        "text": "Титовой Надежды"
-      }
-    },
-    {
-      "record_id": "SYN-029-contact_b",
-      "reason": "extra",
-      "predicted": {
-        "start": 60,
-        "end": 61,
-        "type": "ПОЧТА",
-        "text": "."
-      }
-    },
-    {
-      "record_id": "SYN-029-id_place_b",
-      "reason": "boundary",
-      "gold": {
-        "start": 31,
-        "end": 40,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "ТЕСТ-0029"
-      },
-      "predicted": {
-        "start": 35,
-        "end": 40,
-        "type": "ИДЕНТИФИКАТОР",
-        "text": "-0029"
-      }
-    },
-    {
-      "record_id": "SYN-029-id_place_b",
-      "reason": "missed",
-      "gold": {
-        "start": 15,
-        "end": 23,
-        "type": "МЕСТО",
-        "text": "г. Тверь"
-      }
-    },
-    {
-      "record_id": "SYN-029-org_age_b",
-      "reason": "boundary",
-      "gold": {
-        "start": 32,
-        "end": 58,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "ГБУЗ «Учебная больница №2»"
-      },
-      "predicted": {
-        "start": 37,
-        "end": 56,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "«Учебная больница №"
-      }
-    },
-    {
-      "record_id": "SYN-029-org_age_b",
-      "reason": "boundary",
-      "gold": {
-        "start": 9,
-        "end": 15,
-        "type": "ВОЗРАСТ",
-        "text": "71 лет"
-      },
-      "predicted": {
-        "start": 9,
-        "end": 11,
-        "type": "ВОЗРАСТ",
-        "text": "71"
-      }
-    },
-    {
-      "record_id": "SYN-029-org_age_b",
-      "reason": "extra",
-      "predicted": {
-        "start": 57,
-        "end": 58,
-        "type": "ОРГАНИЗАЦИЯ",
-        "text": "»"
-      }
-    }
-  ],
-  "token_accuracy": 0.849112426035503,
+  "boundary_errors": 0,
+  "errors": [],
+  "token_accuracy": 1.0,
   "bootstrap_micro_f1": {
     "method": "group bootstrap with replacement",
     "seed": 2026,
     "repeats": 400,
     "confidence": 0.95,
-    "lower": 0.28571428571428575,
-    "upper": 0.36842105263157887
+    "lower": 1.0,
+    "upper": 1.0
   },
-  "system": "SciBERT classifier-only",
+  "system": "SciBERT full fine-tune",
   "split": "test",
   "record_count": 24,
-  "best_epoch": 3,
-  "best_validation_micro_f1": 0.34210526315789475,
+  "best_epoch": 2,
+  "best_validation_micro_f1": 1.0,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 2.144632799284799,
-      "validation_micro_f1": 0.0759493670886076,
-      "validation_token_accuracy": 0.6676300578034682
+      "train_loss": 1.1390750748770577,
+      "validation_micro_f1": 0.72,
+      "validation_token_accuracy": 0.9364161849710982
     },
     {
       "epoch": 2,
-      "train_loss": 1.2068774785314287,
-      "validation_micro_f1": 0.15151515151515152,
-      "validation_token_accuracy": 0.7167630057803468
+      "train_loss": 0.16953280488295214,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 0.9971098265895953
     },
     {
       "epoch": 3,
-      "train_loss": 0.7835719031946999,
-      "validation_micro_f1": 0.34210526315789475,
-      "validation_token_accuracy": 0.8583815028901735
+      "train_loss": 0.02940018381091899,
+      "validation_micro_f1": 0.9629629629629629,
+      "validation_token_accuracy": 0.9971098265895953
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.012158731763650264,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0026650631376209538,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0030243498664016704,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0014160806146849478,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0010028022931822176,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0008357313262032611,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0006949229136807844,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0005939088296145201,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.000520818645392345,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.00047757302361008314,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0004402499229659692,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.00039353215522299124,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0003608448579533225,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.00033261370013601014,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.00029864691116797203,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0002878035899941876,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.00025967777946789283,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.0002502670156120855,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.0037244859416075216,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.005420009126412749,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.0006093184388841369,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.0006411718079886798,
+      "validation_micro_f1": 0.9268292682926829,
+      "validation_token_accuracy": 0.9942196531791907
     }
   ],
   "config": {
     "model_name": "allenai/scibert_scivocab_uncased",
     "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
     "tokenizer": "AutoTokenizer (fast; model vocabulary)",
-    "train_mode": "classifier_only",
+    "train_mode": "full",
     "subtoken_strategy": "first_subtoken_only",
     "seed": 2026,
-    "max_length": 64,
-    "batch_size": 8,
-    "epochs": 3,
-    "learning_rate": 0.0005,
+    "max_length": 96,
+    "batch_size": 4,
+    "epochs": 25,
+    "learning_rate": 3e-05,
     "weight_decay": 0.01,
-    "gradient_clip_norm": 1.0,
+    "gradient_clip_norm": 1,
     "threads": 4,
     "selection_metric": "validation strict entity micro-F1"
   },
@@ -570,8 +271,9 @@
     "numpy": "2.1.3",
     "device": "cpu",
     "gpu": null,
-    "trainable_parameters": 13073,
-    "elapsed_seconds": 21.774465399998007
+    "trainable_parameters": 109340945,
+    "elapsed_seconds": 654.7919208999956
   },
-  "data_sha256": "89be81d19a209616aea72e8d278d57e794b22122d786456b776e81081ec2b3ef"
+  "data_sha256": "89be81d19a209616aea72e8d278d57e794b22122d786456b776e81081ec2b3ef",
+  "checkpoint_sha256": "933a10606a549e2de965533e17a64ba41413bc04ec36cd620ead63a432c112e7"
 }
