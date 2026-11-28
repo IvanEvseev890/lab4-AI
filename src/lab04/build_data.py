@@ -1,4 +1,4 @@
-﻿"""Deterministic synthetic corpus; no source clinical records are read."""
+"""Deterministic synthetic corpus; no source clinical records are read."""
 
 import argparse
 import json
@@ -12,7 +12,7 @@ from .schema import bio_labels, tokenize, validate_spans
 SEED = 2026
 PLACEHOLDER_RE = re.compile(r"\{([A-Z]+)\}")
 NAMES = (
-    "Иванов Иван", "Петровой Анны-Марии", "Сидоров П. А.",
+    "Иванов Иван", "Петровой Анны-\nМарии", "Сидоров П. А.",
     "Смирновой Елены", "Кузнецов Артём", "Орловой Марии",
     "Зайцев Максим", "Мироновой Ольги", "Соколова Ирина",
     "Морозова Дмитрия", "Волкова Наталья", "Фёдорова Алексея",
@@ -25,26 +25,50 @@ NAMES = (
     "Сергеевой Ларисы",
 )
 PLACES = ("г. Петрозаводск", "г. Тверь", "пос. Учебный", "г. Казань")
-TEMPLATES = (
-    ("name_date_a", "Пациент {NAME} поступил {DATE}."),
-    ("name_date_b", "Осмотр {DATE}: заключение для {NAME}."),
-    ("contact_a", "Для учебной связи указан {PHONE}, адрес {EMAIL}."),
-    ("contact_b", "Контакты: {EMAIL}; телефон {PHONE}."),
-    ("id_place_a", "Полис {ID} зарегистрирован в {PLACE}."),
-    ("id_place_b", "Адрес региона: {PLACE}; номер {ID}."),
-    ("org_age_a", "Организация {ORG}; возраст пациента {AGE}."),
-    ("org_age_b", "Пациенту {AGE}, направление из {ORG}."),
-)
-NEGATIVE_TEMPLATES = (
-    "Температура 37,2 °C, жалоб на боль нет.",
-    "Пульс 87 в минуту, сатурация 98 %.",
-    "Назначен контроль через 12 часов после осмотра.",
-    "Показатель ТЕСТ-0000 относится к прибору, а не к полису.",
-    "В анализе обнаружен белок ИЛ-6; повторить тест.",
-    "Снижение показателя на 5-7 единиц клинически незначимо.",
-    "Отрицательный результат: 0000 клеток в поле зрения.",
-    "Образец № 17 передан в учебную лабораторию.",
-)
+TEMPLATES = {
+    "train": (
+        (("name_date_train_a", "Пациент {NAME} поступил {DATE}."),
+         ("name_date_train_b", "Выписка для {NAME} оформлена {DATE}.")),
+        (("contact_train_a", "Для учебной связи указан {PHONE}, адрес {EMAIL}."),
+         ("contact_train_b", "Контакты: {EMAIL}; телефон {PHONE}.")),
+        (("id_place_train_a", "Полис {ID} зарегистрирован в {PLACE}."),
+         ("id_place_train_b", "Адрес региона: {PLACE}; номер {ID}.")),
+        (("org_age_train_a", "Организация {ORG}; возраст пациента {AGE}."),
+         ("org_age_train_b", "Пациенту {AGE}, направление из {ORG}.")),
+    ),
+    "val": (
+        (("name_date_val", "В журнале запись от {DATE}: {NAME}."),),
+        (("contact_val", "Уведомление направить на {EMAIL}. Обратный звонок: {PHONE}."),),
+        (("id_place_val", "Документ с номером {ID} получен из {PLACE}."),),
+        (("org_age_val", "Справка от {ORG}: возраст — {AGE}."),),
+    ),
+    "test": (
+        (("name_date_test", "Карточка осмотра — {NAME}; дата визита {DATE}."),),
+        (("contact_test", "Связь после осмотра: {PHONE} / {EMAIL}."),),
+        (("id_place_test", "Место обслуживания — {PLACE}. Идентификатор полиса: {ID}."),),
+        (("org_age_test", "Из {ORG} поступили сведения; указано {AGE}."),),
+    ),
+}
+NEGATIVE_TEMPLATES = {
+    "train": (
+        "Температура 37,2 °C, жалоб на боль нет.",
+        "Пульс 87 в минуту, сатурация 98 %.",
+        "Назначен контроль через 12 часов после осмотра.",
+        "Показатель ТЕСТ-0000 относится к прибору, а не к полису.",
+    ),
+    "val": (
+        "В анализе обнаружен белок ИЛ-6; повторить тест.",
+        "Снижение показателя на 5-7 единиц клинически незначимо.",
+        "Отрицательный результат: 0000 клеток в поле зрения.",
+        "Образец № 17 передан в учебную лабораторию.",
+    ),
+    "test": (
+        "Через 24 часа без новых жалоб; дата протокола не указана.",
+        "Маркер CD-87 относится к анализу, не к возрасту.",
+        "Номер прибора ТЕСТ-0000 не является номером полиса.",
+        "Лабораторный показатель 90 условных единиц стабилен.",
+    ),
+}
 TYPE_BY_PLACEHOLDER = {
     "NAME": "ИМЯ", "DATE": "ДАТА", "PHONE": "ТЕЛЕФОН",
     "EMAIL": "ПОЧТА", "ID": "ИДЕНТИФИКАТОР", "PLACE": "МЕСТО",
@@ -101,19 +125,19 @@ def generate(seed=SEED):
             "ORG": f"ГБУЗ «Учебная больница №{1 + i % 4}»",
             "AGE": f"{67 + i % 25} лет",
         }
+        split = positive_split[i]
         for pair in range(4):
-            template_id, template = TEMPLATES[pair * 2 + i % 2]
-            if i % 7 == 0 and pair == 0:
-                template = template.replace(" поступил ", "\nпоступил ")
+            variants = TEMPLATES[split][pair]
+            template_id, template = variants[i % len(variants)]
             text, spans = render(template, values)
-            records.append(make_record(group_id, positive_split[i], template_id, text, spans))
+            records.append(make_record(group_id, split, template_id, text, spans))
     for i in range(8):
         group_id = f"NEG-{i:03d}"
-        for j in range(4):
-            index = (i * 4 + j) % len(NEGATIVE_TEMPLATES)
-            text = NEGATIVE_TEMPLATES[index] + f" Контрольный показатель {i * 4 + j + 1}."
-            records.append(make_record(group_id, negative_split[i],
-                                       f"negative_{index}_{j}", text, []))
+        split = negative_split[i]
+        for j, template in enumerate(NEGATIVE_TEMPLATES[split]):
+            text = template + f" Контрольный показатель {i * 4 + j + 1}."
+            records.append(make_record(group_id, split,
+                                       f"negative_{split}_{j}", text, []))
     return records
 
 
@@ -130,6 +154,11 @@ def write_corpus(output_dir, seed=SEED):
                 "entity_counts": dict(sorted(counts.items())),
                 "split_counts": dict(sorted(Counter(r["split"] for r in records).items())),
                 "group_split_rule": "synthetic patient/group; 22/5/5 positive and 6/1/1 negative groups",
+                "template_split_rule": "disjoint literal templates and template IDs across train, val and test",
+                "template_ids_by_split": {
+                    part: sorted({record["template_id"] for record in records if record["split"] == part})
+                    for part in ("train", "val", "test")
+                },
                 "source": "fully synthetic templates in src/lab04/build_data.py"}
     (output_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

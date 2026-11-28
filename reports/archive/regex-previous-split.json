@@ -1,0 +1,347 @@
+{
+  "per_class": {
+    "ИМЯ": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ДАТА": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ТЕЛЕФОН": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ПОЧТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ИДЕНТИФИКАТОР": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "МЕСТО": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ОРГАНИЗАЦИЯ": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ВОЗРАСТ": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "micro": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 25,
+    "precision": 1.0,
+    "recall": 0.375,
+    "f1": 0.5454545454545454
+  },
+  "macro": {
+    "precision": 0.375,
+    "recall": 0.375,
+    "f1": 0.375
+  },
+  "type_confusion": [],
+  "boundary_errors": 0,
+  "errors": [
+    {
+      "record_id": "SYN-007-name_date_b",
+      "reason": "missed",
+      "gold": {
+        "start": 7,
+        "end": 17,
+        "type": "ДАТА",
+        "text": "08.08.2026"
+      }
+    },
+    {
+      "record_id": "SYN-007-name_date_b",
+      "reason": "missed",
+      "gold": {
+        "start": 34,
+        "end": 49,
+        "type": "ИМЯ",
+        "text": "Мироновой Ольги"
+      }
+    },
+    {
+      "record_id": "SYN-007-id_place_b",
+      "reason": "missed",
+      "gold": {
+        "start": 15,
+        "end": 24,
+        "type": "МЕСТО",
+        "text": "г. Казань"
+      }
+    },
+    {
+      "record_id": "SYN-007-org_age_b",
+      "reason": "missed",
+      "gold": {
+        "start": 9,
+        "end": 15,
+        "type": "ВОЗРАСТ",
+        "text": "74 лет"
+      }
+    },
+    {
+      "record_id": "SYN-007-org_age_b",
+      "reason": "missed",
+      "gold": {
+        "start": 32,
+        "end": 58,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №4»"
+      }
+    },
+    {
+      "record_id": "SYN-010-name_date_a",
+      "reason": "missed",
+      "gold": {
+        "start": 8,
+        "end": 23,
+        "type": "ИМЯ",
+        "text": "Волкова Наталья"
+      }
+    },
+    {
+      "record_id": "SYN-010-name_date_a",
+      "reason": "missed",
+      "gold": {
+        "start": 33,
+        "end": 43,
+        "type": "ДАТА",
+        "text": "11.11.2026"
+      }
+    },
+    {
+      "record_id": "SYN-010-id_place_a",
+      "reason": "missed",
+      "gold": {
+        "start": 34,
+        "end": 46,
+        "type": "МЕСТО",
+        "text": "пос. Учебный"
+      }
+    },
+    {
+      "record_id": "SYN-010-org_age_a",
+      "reason": "missed",
+      "gold": {
+        "start": 12,
+        "end": 38,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №3»"
+      }
+    },
+    {
+      "record_id": "SYN-010-org_age_a",
+      "reason": "missed",
+      "gold": {
+        "start": 57,
+        "end": 63,
+        "type": "ВОЗРАСТ",
+        "text": "77 лет"
+      }
+    },
+    {
+      "record_id": "SYN-016-name_date_a",
+      "reason": "missed",
+      "gold": {
+        "start": 8,
+        "end": 21,
+        "type": "ИМЯ",
+        "text": "Егорова Алёна"
+      }
+    },
+    {
+      "record_id": "SYN-016-name_date_a",
+      "reason": "missed",
+      "gold": {
+        "start": 31,
+        "end": 41,
+        "type": "ДАТА",
+        "text": "17.05.2026"
+      }
+    },
+    {
+      "record_id": "SYN-016-id_place_a",
+      "reason": "missed",
+      "gold": {
+        "start": 34,
+        "end": 49,
+        "type": "МЕСТО",
+        "text": "г. Петрозаводск"
+      }
+    },
+    {
+      "record_id": "SYN-016-org_age_a",
+      "reason": "missed",
+      "gold": {
+        "start": 12,
+        "end": 38,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №1»"
+      }
+    },
+    {
+      "record_id": "SYN-016-org_age_a",
+      "reason": "missed",
+      "gold": {
+        "start": 57,
+        "end": 63,
+        "type": "ВОЗРАСТ",
+        "text": "83 лет"
+      }
+    },
+    {
+      "record_id": "SYN-020-name_date_a",
+      "reason": "missed",
+      "gold": {
+        "start": 8,
+        "end": 24,
+        "type": "ИМЯ",
+        "text": "Михайлов Арсений"
+      }
+    },
+    {
+      "record_id": "SYN-020-name_date_a",
+      "reason": "missed",
+      "gold": {
+        "start": 34,
+        "end": 44,
+        "type": "ДАТА",
+        "text": "21.09.2026"
+      }
+    },
+    {
+      "record_id": "SYN-020-id_place_a",
+      "reason": "missed",
+      "gold": {
+        "start": 34,
+        "end": 49,
+        "type": "МЕСТО",
+        "text": "г. Петрозаводск"
+      }
+    },
+    {
+      "record_id": "SYN-020-org_age_a",
+      "reason": "missed",
+      "gold": {
+        "start": 12,
+        "end": 38,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №1»"
+      }
+    },
+    {
+      "record_id": "SYN-020-org_age_a",
+      "reason": "missed",
+      "gold": {
+        "start": 57,
+        "end": 63,
+        "type": "ВОЗРАСТ",
+        "text": "87 лет"
+      }
+    },
+    {
+      "record_id": "SYN-029-name_date_b",
+      "reason": "missed",
+      "gold": {
+        "start": 7,
+        "end": 17,
+        "type": "ДАТА",
+        "text": "02.06.2026"
+      }
+    },
+    {
+      "record_id": "SYN-029-name_date_b",
+      "reason": "missed",
+      "gold": {
+        "start": 34,
+        "end": 49,
+        "type": "ИМЯ",
+        "text": "Титовой Надежды"
+      }
+    },
+    {
+      "record_id": "SYN-029-id_place_b",
+      "reason": "missed",
+      "gold": {
+        "start": 15,
+        "end": 23,
+        "type": "МЕСТО",
+        "text": "г. Тверь"
+      }
+    },
+    {
+      "record_id": "SYN-029-org_age_b",
+      "reason": "missed",
+      "gold": {
+        "start": 9,
+        "end": 15,
+        "type": "ВОЗРАСТ",
+        "text": "71 лет"
+      }
+    },
+    {
+      "record_id": "SYN-029-org_age_b",
+      "reason": "missed",
+      "gold": {
+        "start": 32,
+        "end": 58,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "ГБУЗ «Учебная больница №2»"
+      }
+    }
+  ],
+  "system": "regex",
+  "split": "test",
+  "record_count": 24,
+  "data_sha256": "89be81d19a209616aea72e8d278d57e794b22122d786456b776e81081ec2b3ef",
+  "bootstrap_micro_f1": {
+    "method": "group bootstrap with replacement",
+    "seed": 2026,
+    "repeats": 400,
+    "confidence": 0.95,
+    "lower": 0.5454545454545454,
+    "upper": 0.5454545454545454
+  }
+}

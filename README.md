@@ -1,30 +1,31 @@
-﻿# Лабораторная работа №4: обезличивание медицинского текста
+# Лабораторная работа №4: обезличивание медицинского текста
 
-Учебная цепочка распознавания персональных сущностей в синтетических русскоязычных записях. Исходный [проект обезличивания](https://github.com/abrarmajeedi/BERT-based-medical-text-de-identification) сохранён как источник идеи SciBERT; его ноутбуки требуют MIMIC-III и не используются в безопасном сценарии этой лабораторной.
+Рабочая папка: C:\Users\Admin\Desktop\lab4-AI. Ветка: lab/04-ner. Учебная цепочка распознавания персональных сущностей в коротких синтетических русскоязычных записях. Исходный [проект обезличивания](https://github.com/abrarmajeedi/BERT-based-medical-text-de-identification) сохранён как источник архитектурной идеи SciBERT; его ноутбуки с MIMIC-III здесь не запускались.
 
-## Что выполнено
+## Состояние работы
 
-Генератор создаёт 160 синтетических записей, восемь классов сущностей, символьные границы, токены и BIO-метки. Есть групповой train/val/test, проверки разметки, регулярные выражения и две обученные модели. SciBERT и RuBERT заново полностью дообучены по 25 эпох с одинаковым пакетом 4 и одинаковыми остальными настройками опыта. Итоговые метрики, поклассовая таблица, версии, ограничения и история предыдущих запусков — в [отчёте](reports/lab04-report.md).
+Генератор создаёт 160 записей: 128 положительных и 32 отрицательные, по 32 сущности каждого из восьми классов. Символьные позиции, токены и BIO-метки записаны в JSONL; группы синтетических пациентов и буквальные шаблоны разделены между train, val и test. Это исправляет прежнее пересечение шаблонов, из-за которого оценка моделей была завышена. Подробности и ограничения — в [паспорте данных](data/README.md) и [паспорте моделей](reports/model-card.md).
+
+Правила, SciBERT и RuBERT проверены на исправленном тесте. Обе нейросети полностью обучены по 25 эпох с одинаковым пакетом 4. Строгий микро-F1 сущностей: правила 0.400, SciBERT 0.811, RuBERT 0.988. У SciBERT 10 пропусков, в том числе пять имён и пять мест; у RuBERT нет пропусков на этом небольшом синтетическом тесте, но есть одно ложное срабатывание. Полная поклассовая таблица, хеши, среда, интервалы и история — в [отчёте](reports/lab04-report.md).
 
 ## Воспроизведение в VS Code
 
-Рабочий каталог: корень этого репозитория. На этом компьютере Python 3.12 из Codex runtime создаёт локальное окружение так:
+Открыть эту папку как рабочую. На этом компьютере локальное окружение Python 3.12 создаётся так:
 
 ~~~powershell
 & "C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r configs/scibert-freeze.txt
 $env:PYTHONPATH = "src"
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+$env:PYTHONIOENCODING = "utf-8"
 .\.venv\Scripts\python.exe -m lab04.build_data --output data --seed 2026
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m lab04.evaluate --data data/synthetic_records.jsonl --output reports/regex-test.json
-.\.venv\Scripts\python.exe -m lab04.scibert --config configs/scibert.json --data data/synthetic_records.jsonl --output reports/scibert-test.json --checkpoint runs/scibert/full-25ep.pt
-.\.venv\Scripts\python.exe -m lab04.rubert --config configs/rubert.json --data data/synthetic_records.jsonl --output reports/rubert-test.json --checkpoint runs/rubert/full-25ep.pt
+.\.venv\Scripts\python.exe -m lab04.scibert --config configs/scibert.json --data data/synthetic_records.jsonl --output reports/scibert-test.json --checkpoint runs/scibert/full-25ep-template-split.pt
+.\.venv\Scripts\python.exe -m lab04.rubert --config configs/rubert.json --data data/synthetic_records.jsonl --output reports/rubert-test.json --checkpoint runs/rubert/full-25ep-template-split.pt
 ~~~
 
-На другой машине подойдёт Python 3.12 с теми же зависимостями. Обе модели получают опубликованные веса из Hugging Face и обучаются локально; тексты во внешний сервис вывода не передаются. На CPU обучение с проверкой заняло около 11 минут для SciBERT и 15 минут для RuBERT без времени скачивания. Команды выполняются последовательно.
+На другом компьютере подойдёт Python 3.12 с указанными зависимостями. Исходные опубликованные веса загружаются из Hugging Face; синтетические тексты обрабатываются локально. На этом CPU обучение с проверкой заняло 631.8 с для SciBERT и 802.0 с для RuBERT без предварительного скачивания весов. Команды моделей выполняются последовательно.
 
-## Данные и результаты
+Конфигурации — [SciBERT](configs/scibert.json) и [RuBERT](configs/rubert.json); машинные результаты — [правила](reports/regex-test.json), [SciBERT](reports/scibert-test.json), [RuBERT](reports/rubert-test.json). Прежние результаты сохранены в [архиве](reports/archive). Веса моделей находятся локально в runs, кэш — в .cache, окружение — в .venv; все три каталога исключены из Git.
 
-[Паспорт синтетического корпуса](data/README.md) описывает происхождение, поля, разбиение и ограничения. Файл data/synthetic_records.jsonl и манифест создаются детерминированно при seed 2026. Точные конфигурации моделей находятся в configs/scibert.json и configs/rubert.json. Результаты запусков — в reports/regex-test.json, reports/scibert-test.json и reports/rubert-test.json. Прежние 3-эпоховые результаты и конфигурации сохранены в каталогах reports/archive и configs/archive.
-
-Веса моделей находятся только локально в runs, кэш — в .cache, окружение — в .venv; все три каталога исключены из Git. В репозиторий нельзя добавлять реальные медицинские записи, персональные данные, закрытые наборы, ключи и пароли. Идеальные метрики на текущих шаблонах не доказывают качество и безопасность на реальных медицинских документах.
+В репозиторий нельзя добавлять реальные медицинские записи, персональные данные, закрытые наборы, ключи и пароли. Высокие метрики на синтетическом корпусе не подтверждают качество и безопасность на реальных медицинских документах.

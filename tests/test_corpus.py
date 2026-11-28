@@ -1,4 +1,5 @@
-﻿import sys
+import re
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -35,6 +36,39 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(decode_bio(text, record["tokens"], record["bio_labels"]),
                              record["entities"])
 
+    def test_templates_and_hard_cases(self):
+        records = generate()
+        by_split = {part: [r for r in records if r["split"] == part]
+                    for part in ("train", "val", "test")}
+        template_ids = {part: {r["template_id"] for r in items}
+                        for part, items in by_split.items()}
+
+        def skeleton(record):
+            text = record["text"]
+            for span in reversed(record["entities"]):
+                text = text[:span["start"]] + "<" + span["type"] + ">" + text[span["end"]:]
+            return re.sub(r"\d+", "0", text)
+
+        skeletons = {part: {skeleton(r) for r in items}
+                     for part, items in by_split.items()}
+        for left, right in (("train", "val"), ("train", "test"), ("val", "test")):
+            self.assertTrue(template_ids[left].isdisjoint(template_ids[right]))
+            self.assertTrue(skeletons[left].isdisjoint(skeletons[right]))
+        names = [span["text"] for record in records for span in record["entities"]
+                 if span["type"] == "ИМЯ"]
+        self.assertTrue(any("\n" in name for name in names))
+        self.assertTrue(any("-" in name for name in names))
+        self.assertTrue(any("П. А." in name for name in names))
+        self.assertTrue(any("87" in r["text"] for r in records if not r["entities"]))
+
+    def test_rejects_overlapping_ranges(self):
+        text = "Иванов Иван"
+        spans = [
+            {"start": 0, "end": 6, "type": "ИМЯ", "text": "Иванов"},
+            {"start": 4, "end": 11, "type": "ИМЯ", "text": "ов Иван"},
+        ]
+        with self.assertRaises(ValueError):
+            validate_spans(text, spans)
     def test_deterministic_seed(self):
         self.assertEqual(generate(2026), generate(2026))
         self.assertNotEqual(generate(2026), generate(2027))

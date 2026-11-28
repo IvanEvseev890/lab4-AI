@@ -18,5 +18,42 @@
     "val": 24
   },
   "group_split_rule": "synthetic patient/group; 22/5/5 positive and 6/1/1 negative groups",
+  "template_split_rule": "disjoint literal templates and template IDs across train, val and test",
+  "template_ids_by_split": {
+    "train": [
+      "contact_train_a",
+      "contact_train_b",
+      "id_place_train_a",
+      "id_place_train_b",
+      "name_date_train_a",
+      "name_date_train_b",
+      "negative_train_0",
+      "negative_train_1",
+      "negative_train_2",
+      "negative_train_3",
+      "org_age_train_a",
+      "org_age_train_b"
+    ],
+    "val": [
+      "contact_val",
+      "id_place_val",
+      "name_date_val",
+      "negative_val_0",
+      "negative_val_1",
+      "negative_val_2",
+      "negative_val_3",
+      "org_age_val"
+    ],
+    "test": [
+      "contact_test",
+      "id_place_test",
+      "name_date_test",
+      "negative_test_0",
+      "negative_test_1",
+      "negative_test_2",
+      "negative_test_3",
+      "org_age_test"
+    ]
+  },
   "source": "fully synthetic templates in src/lab04/build_data.py"
 }

@@ -1,0 +1,279 @@
+{
+  "per_class": {
+    "ИМЯ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ДАТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ТЕЛЕФОН": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ПОЧТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ИДЕНТИФИКАТОР": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "МЕСТО": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ОРГАНИЗАЦИЯ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ВОЗРАСТ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "micro": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "type_confusion": [],
+  "boundary_errors": 0,
+  "errors": [],
+  "token_accuracy": 1.0,
+  "bootstrap_micro_f1": {
+    "method": "group bootstrap with replacement",
+    "seed": 2026,
+    "repeats": 400,
+    "confidence": 0.95,
+    "lower": 1.0,
+    "upper": 1.0
+  },
+  "system": "RuBERT full fine-tune",
+  "split": "test",
+  "record_count": 24,
+  "best_epoch": 1,
+  "best_validation_micro_f1": 1.0,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0703050850757532,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.08084617485292256,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.009681130193972163,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.004846064257435501,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.003521405813184434,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0028398001616421554,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.002333015631718029,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0019924824674879865,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0017449167498853058,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0015736761789802195,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0014314986349615668,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0012621498712438292,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0011641718260112352,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0010810233766928182,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.000990577064970109,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0009328092585617144,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.0008601961006726404,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.0008157283986552752,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0007639507363949503,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0007282767754596924,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.000680876785606545,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.0006523090716135422,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.0006161852392584219,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.0005968031140842608,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.0005700689206215819,
+      "validation_micro_f1": 1.0,
+      "validation_token_accuracy": 1.0
+    }
+  ],
+  "config": {
+    "model_name": "DeepPavlov/rubert-base-cased",
+    "revision": "4036cab694767a299f2b9e6492909664d9414229",
+    "tokenizer": "AutoTokenizer (fast; model vocabulary)",
+    "train_mode": "full",
+    "subtoken_strategy": "first_subtoken_only",
+    "seed": 2026,
+    "max_length": 96,
+    "batch_size": 4,
+    "epochs": 25,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1,
+    "threads": 4,
+    "selection_metric": "validation strict entity micro-F1"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "os": "Windows-10-10.0.19045-SP0",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.46.3",
+    "numpy": "2.1.3",
+    "device": "cpu",
+    "gpu": null,
+    "trainable_parameters": 177275921,
+    "elapsed_seconds": 912.5419776999915
+  },
+  "data_sha256": "89be81d19a209616aea72e8d278d57e794b22122d786456b776e81081ec2b3ef",
+  "checkpoint_sha256": "42864b6ffea452533b02505c333d54d7374716ac95f257432fb58282b574da15"
+}
