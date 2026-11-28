@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+runs/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+NOTEEVENTS.csv
+notes.txt
+sentences_*.p
+sentence_labels_*.p

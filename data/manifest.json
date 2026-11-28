@@ -1,0 +1,22 @@
+{
+  "seed": 2026,
+  "record_count": 160,
+  "negative_count": 32,
+  "entity_counts": {
+    "ВОЗРАСТ": 32,
+    "ДАТА": 32,
+    "ИДЕНТИФИКАТОР": 32,
+    "ИМЯ": 32,
+    "МЕСТО": 32,
+    "ОРГАНИЗАЦИЯ": 32,
+    "ПОЧТА": 32,
+    "ТЕЛЕФОН": 32
+  },
+  "split_counts": {
+    "test": 24,
+    "train": 112,
+    "val": 24
+  },
+  "group_split_rule": "synthetic patient/group; 22/5/5 positive and 6/1/1 negative groups",
+  "source": "fully synthetic templates in src/lab04/build_data.py"
+}

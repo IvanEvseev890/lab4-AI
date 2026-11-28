@@ -1,36 +1,21 @@
-# BERT based medical text de-identification
+﻿# Лабораторная работа №4: обезличивание медицинского текста
 
-## Requirements:
-We have used the Transformers library of python. 
-The pretrained BERT model we have used is SciBERT which was trained on scientific corpora. 
-The model will be automatically downloaded when you run the code for the first time.
+Учебная реализация распознавания персональных сущностей в **синтетических** русскоязычных записях. Основа для сравнения: [BERT-based medical text de-identification](https://github.com/abrarmajeedi/BERT-based-medical-text-de-identification). Исходные ноутбуки сохранены в корне, а первоначальные инструкции доступны в исходном репозитории. Исходный проект использует MIMIC-III; текущий учебный сценарий не читает этот корпус и не требует реальных медицинских данных.
 
-## How to reproduce the results / train your own BERT based de-identificatiion model for a different dataset
-Download the MIMIC III dataset. Extract the "NOTEEVENTS.csv" file
+## Состояние работы
 
-Run Preprocessing notebook to preprocess the data. 
-Then run De-identification NB to train a SciBERT model for de-identification.
+Первый практический пункт выполнен: схема восьми классов, генератор, групповой split, символьные диапазоны, токены, BIO-метки и быстрые проверки. Базовые правила, SciBERT, RuBERT и итоговые метрики будут добавляться отдельными коммитами. Метрики моделей пока не заявляются.
 
-## Note: 
-We used only 500 million character subset of the full dataset. You can run it for the full dataset by just changing the splicing indices in the Preprocessing notebook. Since the MIMIC-III dataset provides no annotation, we have re-identified the data by filling in realistic looking fake date.
+## Пункт 3. Синтетический корпус
 
-## Train test split:
-We train on 75% of data and test on 25%
+Требуется Python 3.10 или новее. В терминале VS Code из корня репозитория:
 
-## Results:
-|    Class              |    Positive Predictive Value   (Precision)    |    Sensitivity (Recall)    |    F1-score      |
-|-----------------------|-----------------------------------------------|----------------------------|------------------|
-|    CONTACT            |    0.98336516                                 |    0.98241133              |    0.98288801    |
-|    DATE               |    0.99244865                                 |    0.99275729              |    0.99260295    |
-|    LOCATION           |    0.99569739                                 |    0.99507795              |    0.99538757    |
-|    NAME               |    0.99179696                                 |    0.99013438              |    0.99096497    |
-|    OTHER (non-PHI)    |    0.99934905                                 |    0.99934959              |    0.99934932    |
-|    UNIQUE ID          |    0.96716848                                 |    0.97340426              |    0.97027635    |
+```powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -v
+python -m lab04.build_data --output data --seed 2026
+```
 
+Команда создаёт [data/synthetic_records.jsonl](data/synthetic_records.jsonl) и [data/manifest.json](data/manifest.json). Результат: 160 записей, включая 32 отрицательные; 32 сущности каждого из восьми классов; разбиение train/val/test = 112/24/24 без пересечения групп. Подробности полей, происхождения и ограничений указаны в [паспорте данных](data/README.md). Позиции сущностей считаются в символах Python (граница конца не включена).
 
-### Credits:
-The [tutorial](https://www.depends-on-the-definition.com/named-entity-recognition-with-bert/) by Tobias Sterbak was very helpful for training the BERT model
-
-
-
-
+В репозиторий нельзя добавлять реальные медицинские записи, идентификаторы, секреты и веса моделей. Синтетические метрики не доказывают качество на реальных текстах.
