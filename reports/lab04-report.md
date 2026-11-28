@@ -79,6 +79,24 @@ $env:PYTHONIOENCODING = "utf-8"
 
 Локальные веса исключены из Git: SciBERT — runs/scibert/full-25ep-template-split.pt (SHA-256 925444b5730336a7479e21dfc8da3ce724539ea55b915ddf8a42029aa72a8414); RuBERT — runs/rubert/full-25ep-template-split.pt (SHA-256 9a79852ecda417fbb074267777e14926c9ea3a416410b7d063379c584135dbb2). Локальные журналы: runs/scibert/train-25ep-template-split.log и runs/rubert/train-25ep-template-split.log. При чтении локальных весов использовать torch.load(..., weights_only=True).
 
+## Анализ ошибок и маскирование (пункт 7)
+
+[Галерея 12 обезличенных ошибок](error-gallery.md) собрана из сохранённых результатов: девять случаев с test и три с val. В ней показаны пропуски, неверные границы, неверный тип, ложные срабатывания на техническом номере и лабораторном термине, неоднозначное число и различие правил с нейросетью. Все примеры синтетические. Для публикации в галерее маскируется объединение эталонных диапазонов и ошибочно предсказанных диапазонов; это защищает сам разбор, но не имитирует результат работы модели без эталона. Дополнительные оценки сохранённых весов на val: [SciBERT](scibert-val.json) и [RuBERT](rubert-val.json). Они не меняют тестовые метрики.
+
+Функция [mask_text](../src/lab04/mask.py) проверяет типы, границы и соответствие подстроке. Пересекающиеся диапазоны объединяются и получают маркер [СКРЫТО], остальные заменяются маркером класса справа налево. Это сохраняет неразмеченный текст и исходные символьные позиции для всех следующих замен. [Восемь синтетических примеров до и после](masking-examples.json) получены по эталонным диапазонам тестовой части. Наличие маски только там, где есть известный диапазон, не защищает от пропущенной сущности.
+
+[Диагностика окна и подтокенов](diagnostics.json) показывает, что «Петрозаводск» даёт 10 подтокенов SciBERT и один RuBERT. На пробе из 160 словных токенов обе модели отвергают усечение при окне 96 вместо молчаливой потери конца. Связь разбиения слова с конкретной ошибкой SciBERT является гипотезой, а не доказанной причиной.
+
+Воспроизведение анализа после обучения из корня репозитория:
+
+~~~powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m lab04.evaluate_checkpoint --config configs/scibert.json --checkpoint runs/scibert/full-25ep-template-split.pt --split val --output reports/scibert-val.json
+.\.venv\Scripts\python.exe -m lab04.evaluate_checkpoint --config configs/rubert.json --checkpoint runs/rubert/full-25ep-template-split.pt --split val --output reports/rubert-val.json
+.\.venv\Scripts\python.exe -m lab04.mask --output reports/masking-examples.json --count 8
+.\.venv\Scripts\python.exe -m lab04.probe_limits --output reports/diagnostics.json
+.\.venv\Scripts\python.exe -m lab04.error_gallery --output reports/error-gallery.md
+~~~
 ## Ограничение результата
 
 Синтетический корпус проверяет цепочку обработки и заданные форматы. Качество и безопасность на реальных медицинских текстах требуют отдельного исследования. Даже отсутствие пропусков RuBERT среди 40 целевых сущностей здесь не гарантирует отсутствие пропусков на новых форматах, длинных записях и неизвестных классах. Для реального обезличивания нужны независимые закрытые данные, контроль доступа и ручная проверка перед выпуском текста.

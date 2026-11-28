@@ -1,0 +1,239 @@
+{
+  "per_class": {
+    "ИМЯ": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ДАТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ТЕЛЕФОН": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ПОЧТА": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ИДЕНТИФИКАТОР": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1": 0.7272727272727272
+    },
+    "МЕСТО": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.5714285714285714,
+      "recall": 0.8,
+      "f1": 0.6666666666666666
+    },
+    "ОРГАНИЗАЦИЯ": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091
+    },
+    "ВОЗРАСТ": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "micro": {
+    "tp": 33,
+    "fp": 6,
+    "fn": 7,
+    "precision": 0.8461538461538461,
+    "recall": 0.825,
+    "f1": 0.8354430379746836
+  },
+  "macro": {
+    "precision": 0.7589285714285714,
+    "recall": 0.825,
+    "f1": 0.7878787878787878
+  },
+  "type_confusion": [
+    {
+      "gold": "ИМЯ",
+      "predicted": "МЕСТО",
+      "count": 2
+    }
+  ],
+  "boundary_errors": 1,
+  "errors": [
+    {
+      "record_id": "SYN-003-name_date_val",
+      "reason": "missed",
+      "gold": {
+        "start": 32,
+        "end": 47,
+        "type": "ИМЯ",
+        "text": "Смирновой Елены"
+      }
+    },
+    {
+      "record_id": "SYN-017-name_date_val",
+      "reason": "wrong_type",
+      "gold": {
+        "start": 32,
+        "end": 49,
+        "type": "ИМЯ",
+        "text": "Григорьева Никиты"
+      },
+      "predicted": {
+        "start": 43,
+        "end": 49,
+        "type": "МЕСТО",
+        "text": "Никиты"
+      }
+    },
+    {
+      "record_id": "SYN-019-name_date_val",
+      "reason": "missed",
+      "gold": {
+        "start": 32,
+        "end": 48,
+        "type": "ИМЯ",
+        "text": "Алексеевой Дарьи"
+      }
+    },
+    {
+      "record_id": "SYN-019-org_age_val",
+      "reason": "extra",
+      "predicted": {
+        "start": 47,
+        "end": 48,
+        "type": "ОРГАНИЗАЦИЯ",
+        "text": "—"
+      }
+    },
+    {
+      "record_id": "SYN-024-name_date_val",
+      "reason": "wrong_type",
+      "gold": {
+        "start": 32,
+        "end": 44,
+        "type": "ИМЯ",
+        "text": "Ковалёв Егор"
+      },
+      "predicted": {
+        "start": 40,
+        "end": 44,
+        "type": "МЕСТО",
+        "text": "Егор"
+      }
+    },
+    {
+      "record_id": "SYN-024-id_place_val",
+      "reason": "boundary",
+      "gold": {
+        "start": 19,
+        "end": 28,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "ТЕСТ-0024"
+      },
+      "predicted": {
+        "start": 23,
+        "end": 28,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "-0024"
+      }
+    },
+    {
+      "record_id": "SYN-024-id_place_val",
+      "reason": "missed",
+      "gold": {
+        "start": 40,
+        "end": 55,
+        "type": "МЕСТО",
+        "text": "г. Петрозаводск"
+      }
+    },
+    {
+      "record_id": "SYN-024-id_place_val",
+      "reason": "extra",
+      "predicted": {
+        "start": 19,
+        "end": 23,
+        "type": "МЕСТО",
+        "text": "ТЕСТ"
+      }
+    },
+    {
+      "record_id": "SYN-031-name_date_val",
+      "reason": "missed",
+      "gold": {
+        "start": 32,
+        "end": 48,
+        "type": "ИМЯ",
+        "text": "Сергеевой Ларисы"
+      }
+    },
+    {
+      "record_id": "NEG-006-negative_val_0",
+      "reason": "extra",
+      "predicted": {
+        "start": 28,
+        "end": 29,
+        "type": "ИДЕНТИФИКАТОР",
+        "text": "-"
+      }
+    }
+  ],
+  "token_accuracy": 0.94579945799458,
+  "bootstrap_micro_f1": {
+    "method": "group bootstrap with replacement",
+    "seed": 2026,
+    "repeats": 400,
+    "confidence": 0.95,
+    "lower": 0.7160493827160495,
+    "upper": 0.9130434782608695
+  },
+  "system": "allenai/scibert_scivocab_uncased",
+  "split": "val",
+  "record_count": 24,
+  "config": {
+    "model_name": "allenai/scibert_scivocab_uncased",
+    "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+    "tokenizer": "AutoTokenizer (fast; model vocabulary)",
+    "train_mode": "full",
+    "subtoken_strategy": "first_subtoken_only",
+    "seed": 2026,
+    "max_length": 96,
+    "batch_size": 4,
+    "epochs": 25,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1,
+    "threads": 4,
+    "selection_metric": "validation strict entity micro-F1"
+  },
+  "data_sha256": "cd888f571b4fccd3e8aa6830077d391fafdcbd1b12d32791cffe256d18867ae0",
+  "checkpoint_sha256": "925444b5730336a7479e21dfc8da3ce724539ea55b915ddf8a42029aa72a8414"
+}
