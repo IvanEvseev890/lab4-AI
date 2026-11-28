@@ -4,7 +4,7 @@
 
 ## Состояние работы
 
-Первый практический пункт выполнен: схема восьми классов, генератор, групповой split, символьные диапазоны, токены, BIO-метки и быстрые проверки. Правила пункта 4.1 и их метрики добавлены отдельным коммитом. SciBERT, RuBERT и их метрики пока не запускались.
+Первый практический пункт выполнен: схема восьми классов, генератор, групповой split, символьные диапазоны, токены, BIO-метки и быстрые проверки. Правила пункта 4.1 и их метрики добавлены отдельным коммитом. SciBERT пункта 4.2 обучен и оценён; RuBERT пока не запускался.
 
 ## Пункт 3. Синтетический корпус
 
@@ -30,3 +30,18 @@ python -m lab04.evaluate --data data/synthetic_records.jsonl --output reports/re
 ~~~
 
 Правила распознают почту, телефон и учебный номер полиса. Строгие метрики на тестовой части и ограничения записаны в [reports/lab04-report.md](reports/lab04-report.md).
+## Пункт 4.2. SciBERT
+
+Используйте Python 3.12 в локальном окружении .venv. На этом компьютере создать его и установить точные версии можно так:
+
+~~~powershell
+& "C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r configs/scibert-freeze.txt
+~~~
+
+~~~powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m lab04.scibert --config configs/scibert.json --data data/synthetic_records.jsonl --output reports/scibert-test.json --checkpoint runs/scibert/classifier.pt
+~~~
+
+Загружается только опубликованная модель SciBERT; данные остаются локальными. Веса выходной головы и кэш модели хранятся в исключённых из Git папках runs и .cache. Поклассовые метрики и ограничения — в [отчёте](reports/lab04-report.md).
