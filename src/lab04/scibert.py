@@ -1,4 +1,4 @@
-﻿"""Frozen SciBERT encoder and trained BIO token-classification head.
+"""Frozen SciBERT encoder and trained BIO token-classification head.
 
 Only the pinned public model weights are downloaded. All examples remain local.
 """
@@ -115,8 +115,12 @@ def train(config, records):
         num_labels=len(LABELS), label2id=LABEL2ID, id2label=ID2LABEL,
     )
     model.to(device)
-    for parameter in model.base_model.parameters():
-        parameter.requires_grad = False
+    train_mode = config["train_mode"]
+    if train_mode not in ("classifier_only", "full"):
+        raise ValueError(f"Unsupported train_mode: {train_mode}")
+    if train_mode == "classifier_only":
+        for parameter in model.base_model.parameters():
+            parameter.requires_grad = False
     trainable = [(name, parameter) for name, parameter in model.named_parameters()
                  if parameter.requires_grad]
     optimizer = torch.optim.AdamW(
@@ -139,7 +143,8 @@ def train(config, records):
     started = time.perf_counter()
     for epoch in range(1, config["epochs"] + 1):
         model.train()
-        model.base_model.eval()
+        if train_mode == "classifier_only":
+            model.base_model.eval()
         losses = []
         for input_ids, attention_mask, labels in loader:
             optimizer.zero_grad()
@@ -184,7 +189,7 @@ def train(config, records):
         test_records, predictions, repeats=400, seed=seed
     )
     test_result.update({
-        "system": "SciBERT classifier-only",
+        "system": "SciBERT classifier-only" if train_mode == "classifier_only" else "RuBERT full fine-tune",
         "split": "test",
         "record_count": len(test_records),
         "best_epoch": best_epoch,
