@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from lab04.build_data import generate
 from lab04.mask import mask_text
 
 
@@ -18,6 +19,8 @@ class MaskTests(unittest.TestCase):
             mask_text(text, spans),
             "Полис [ИДЕНТИФИКАТОР]; контакт [ПОЧТА].",
         )
+        self.assertEqual(mask_text(text, list(reversed(spans))),
+                         "Полис [ИДЕНТИФИКАТОР]; контакт [ПОЧТА].")
 
     def test_overlap_is_merged_and_hides_union(self):
         text = "abc ТЕСТ-0042 xyz"
@@ -56,6 +59,25 @@ class MaskTests(unittest.TestCase):
         self.assertEqual(mask_text(
             text, [self.span(text, "Анны-\nМарии", "ИМЯ")]
         ), "Пациент [ИМЯ].")
+
+    def test_generated_identifier_is_removed_and_other_text_kept(self):
+        record = next(
+            record for record in generate()
+            if record["split"] == "test"
+            and any(span["type"] == "ИДЕНТИФИКАТОР"
+                    for span in record["entities"])
+        )
+        text = record["text"]
+        identifier = next(span for span in record["entities"]
+                          if span["type"] == "ИДЕНТИФИКАТОР")
+        masked = mask_text(text, [identifier])
+        expected = (text[:identifier["start"]] + "[ИДЕНТИФИКАТОР]"
+                    + text[identifier["end"]:])
+        self.assertEqual(masked, expected)
+        self.assertNotIn(identifier["text"], masked)
+        place = next(span for span in record["entities"]
+                     if span["type"] == "МЕСТО")
+        self.assertIn(place["text"], masked)
 
     @staticmethod
     def span(text, value, kind):

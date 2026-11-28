@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from lab04 import ENTITY_TYPES
 from lab04.build_data import generate
-from lab04.schema import bio_labels, decode_bio, validate_spans
+from lab04.schema import bio_labels, decode_bio, tokenize, validate_spans
 
 
 class CorpusTests(unittest.TestCase):
@@ -30,6 +30,8 @@ class CorpusTests(unittest.TestCase):
         for record in generate():
             text = record["text"]
             validate_spans(text, record["entities"])
+            for span in record["entities"]:
+                self.assertEqual(text[span["start"]:span["end"]], span["text"])
             self.assertEqual(len(record["tokens"]), len(record["bio_labels"]))
             self.assertEqual(bio_labels(record["tokens"], record["entities"]),
                              record["bio_labels"])
@@ -69,6 +71,25 @@ class CorpusTests(unittest.TestCase):
         ]
         with self.assertRaises(ValueError):
             validate_spans(text, spans)
+
+    def test_rejects_out_of_bounds_and_mismatched_spans(self):
+        text = "Иванов Иван"
+        invalid = [
+            {"start": -1, "end": 3, "type": "ИМЯ", "text": ""},
+            {"start": 0, "end": len(text) + 1, "type": "ИМЯ", "text": text},
+            {"start": 4, "end": 4, "type": "ИМЯ", "text": ""},
+            {"start": 0, "end": 6, "type": "ИМЯ", "text": "Петров"},
+        ]
+        for span in invalid:
+            with self.subTest(span=span), self.assertRaises(ValueError):
+                validate_spans(text, [span])
+
+    def test_rejects_wrong_bio_label_count(self):
+        text = "Иванов Иван"
+        tokens = tokenize(text)
+        with self.assertRaises(ValueError):
+            decode_bio(text, tokens, ["O"] * (len(tokens) - 1))
+
     def test_deterministic_seed(self):
         self.assertEqual(generate(2026), generate(2026))
         self.assertNotEqual(generate(2026), generate(2027))
